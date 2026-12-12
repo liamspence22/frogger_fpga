@@ -17,13 +17,8 @@ To extend this project, a classmate should first verify `.qsf` pin assignments a
 ## Results & Metrics
 Functional structure and timing logic are in place in the repository files, including frame-gated motion, boundary guards, and FSM state transitions. Exact synthesis metrics (LE/ALM count, registers, BRAM, $F_{\max}$, and live board pass/fail results) are **not yet measured/verified** in this report and should be pasted directly from your Quartus compilation summary once run.
 
-## Pictures, Movies & Demo
-- **YouTube Demo:** `[Add your Unlisted or Public YouTube demo link here]`
-- **System Images / Diagrams:** Add screenshots of your Quartus RTL/pin setup, simulation waveforms, or board/monitor output to the repo or Wiki assets and link them here.
-
-## Conclusion
+conclusion
 This report documents a Frogger FPGA architecture covering problem framing, VGA/FSM background, module-level handoff notes, verification gaps, media placeholders, and citation requirements. Its main limitation is the lack of completed hardware synthesis metrics, full multi-lane content, and a recorded live demo—making those three items the highest-priority follow-ups before grading.
 
 ## Citations & Borrowed Elements
 - **AI-Generated Starter Verilog Modules (`vga_sync.v`, `frogger_core.v`, `frogger_top.v`):** Generated in this chat session as starter templates; replace with your exact GitHub blob URLs and line ranges after uploading (for example, `https://github.com/<user>/<repo>/blob/main/vga_sync.v#L1-L55`).
-- **Classmates / External Repos / Course Code:** Add direct profile/repo links and highlighted line ranges for any external VGA controllers, debouncers, sprite ROMs, or classmate modules used.
