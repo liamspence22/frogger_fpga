@@ -1,0 +1,29 @@
+# Frogger on FPGA — Project Report
+
+## High-Level Description of the Problem
+This project implements an arcade-style **Frogger** game in Verilog targeting a DE2/DE2-115 FPGA platform with 640x480 @ 60 Hz VGA output. The player guides a frog from a bottom starting zone across moving traffic lanes and a river of shifting logs into goal/home states while managing lives, score, and game-over/reset transitions.
+
+## Background Information
+Classic Frogger combines discrete grid movement with continuous lane motion, riding displacement on moving river objects, and state-machine control (`TITLE`, `PLAYING`, `LIFE_LOST`, `GAME_OVER`). On an FPGA, VGA display timing requires synchronized horizontal and vertical counters (`HSYNC`, `VSYNC`, active display blanking) paired with a frame-aligned game tick so rendering and collision checks stay consistent.
+
+## Design Description & Extension Guide
+The design is split into three modules in the repository:
+- `vga_sync.v`: Generates 640x480 @ 60 Hz sync signals, active `video_on` blanking, `pixel_x`/`pixel_y` coordinates, and a `frame_tick` pulse.
+- `frogger_core.v`: Divides the 50 MHz clock to 25 MHz, detects directional button edges, advances traffic and log positions, handles log-riding displacement and collision checks, runs the main FSM, and multiplexes RGB output.
+- `frogger_top.v`: Wraps `frogger_core` for DE2-115 board I/O (`CLOCK_50`, active-low `KEY`, `SW[0]` reset, `VGA_*`, and placeholder `HEX0`/`HEX1` outputs).
+
+To extend this project, a classmate should first verify `.qsf` pin assignments and active-low `KEY` polarity for their board, then expand `frogger_core.v` from single car/log lanes to multi-lane arrays, add proper debouncing and BCD-to-7-segment decoders for `score` and `lives`, and add simulation testbenches before hardware flashing.
+
+## Results & Metrics
+Functional structure and timing logic are in place in the repository files, including frame-gated motion, boundary guards, and FSM state transitions. Exact synthesis metrics (LE/ALM count, registers, BRAM, $F_{\max}$, and live board pass/fail results) are **not yet measured/verified** in this report and should be pasted directly from your Quartus compilation summary once run.
+
+## Pictures, Movies & Demo
+- **YouTube Demo:** `[Add your Unlisted or Public YouTube demo link here]`
+- **System Images / Diagrams:** Add screenshots of your Quartus RTL/pin setup, simulation waveforms, or board/monitor output to the repo or Wiki assets and link them here.
+
+## Conclusion
+This report documents a Frogger FPGA architecture covering problem framing, VGA/FSM background, module-level handoff notes, verification gaps, media placeholders, and citation requirements. Its main limitation is the lack of completed hardware synthesis metrics, full multi-lane content, and a recorded live demo—making those three items the highest-priority follow-ups before grading.
+
+## Citations & Borrowed Elements
+- **AI-Generated Starter Verilog Modules (`vga_sync.v`, `frogger_core.v`, `frogger_top.v`):** Generated in this chat session as starter templates; replace with your exact GitHub blob URLs and line ranges after uploading (for example, `https://github.com/<user>/<repo>/blob/main/vga_sync.v#L1-L55`).
+- **Classmates / External Repos / Course Code:** Add direct profile/repo links and highlighted line ranges for any external VGA controllers, debouncers, sprite ROMs, or classmate modules used.
